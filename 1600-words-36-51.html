@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1600词 36-51 页互动背诵</title>
+  <style>
+    :root {
+      --bg: #f5efe4;
+      --panel: rgba(255, 252, 246, 0.82);
+      --panel-strong: #fffaf1;
+      --ink: #14213d;
+      --muted: #6f7b88;
+      --line: rgba(20, 33, 61, 0.12);
+      --accent: #ef8354;
+      --accent-strong: #dd6b39;
+      --accent-soft: rgba(239, 131, 84, 0.14);
+      --success: #2a9d8f;
+      --warn: #e9c46a;
+      --danger: #d1495b;
+      --shadow: 0 22px 48px rgba(20, 33, 61, 0.12);
+      --radius: 26px;
+      --font-ui: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-display: "Georgia", "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-ui);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(233, 196, 106, 0.25), transparent 30%),
+        radial-gradient(circle at right 20%, rgba(42, 157, 143, 0.14), transparent 28%),
+        linear-gradient(160deg, #f9f4ea 0%, #f2e7d5 100%);
+    }
+
+    .shell {
+      width: min(1200px, calc(100vw - 32px));
+      margin: 24px auto 40px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero {
+      padding: 28px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+
+    .title-wrap p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      max-width: 48rem;
+      font-size: 1rem;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stat {
+      min-width: 120px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--panel-strong);
+      border: 1px solid var(--line);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .toolbar {
+      padding: 18px 20px 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-right: 4px;
+    }
+
+    .chips,
+    .mode-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .chip,
+    .mode-btn,
+    .ghost-btn,
+    .grade-btn,
+    .primary-btn {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+    }
+
+    .chip,
+    .mode-btn,
+    .ghost-btn {
+      padding: 10px 14px;
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .chip:hover,
+    .mode-btn:hover,
+    .ghost-btn:hover,
+    .grade-btn:hover,
+    .primary-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .chip.active,
+    .mode-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .ghost-btn.is-on {
+      background: var(--accent-soft);
+      border-color: rgba(239, 131, 84, 0.34);
+      color: var(--accent-strong);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.9fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .study-card {
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-weight: 600;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 220px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(20, 33, 61, 0.08);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), #efb366);
+      border-radius: inherit;
+      transition: width 240ms ease;
+    }
+
+    .prompt {
+      display: grid;
+      gap: 10px;
+      min-height: 320px;
+      padding: 28px;
+      border-radius: 28px;
+      background:
+        linear-gradient(140deg, rgba(255, 255, 255, 0.96), rgba(255, 248, 237, 0.9)),
+        linear-gradient(180deg, rgba(239, 131, 84, 0.06), rgba(42, 157, 143, 0.05));
+      border: 1px solid rgba(20, 33, 61, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prompt::after {
+      content: "";
+      position: absolute;
+      inset: auto -30px -30px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(239, 131, 84, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .prompt-label {
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .prompt-main {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 4.6rem);
+      line-height: 1;
+      margin-top: 6px;
+      word-break: break-word;
+    }
+
+    .prompt-sub {
+      font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+      color: #223553;
+      font-weight: 600;
+    }
+
+    .prompt-note {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(20, 33, 61, 0.05);
+      color: #2a3c59;
+      line-height: 1.6;
+    }
+
+    .reveal-row,
+    .action-row,
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .audio-status {
+      color: var(--muted);
+      font-size: 0.88rem;
+      min-height: 20px;
+    }
+
+    .audio-status.is-error {
+      color: var(--danger);
+    }
+
+    .primary-btn,
+    .grade-btn {
+      padding: 13px 20px;
+      font-weight: 700;
+    }
+
+    .primary-btn {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .grade-btn {
+      color: #fff;
+      opacity: 1;
+    }
+
+    .grade-btn[disabled] {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .grade-know {
+      background: var(--success);
+    }
+
+    .grade-fuzzy {
+      background: var(--warn);
+      color: #473712;
+    }
+
+    .grade-dont {
+      background: var(--danger);
+    }
+
+    .ghost-btn.subtle {
+      background: rgba(20, 33, 61, 0.04);
+    }
+
+    .answer-area {
+      display: none;
+      gap: 12px;
+    }
+
+    .answer-area.active {
+      display: grid;
+    }
+
+    .answer-input {
+      width: min(100%, 380px);
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(20, 33, 61, 0.14);
+      background: rgba(255, 255, 255, 0.88);
+      outline: none;
+    }
+
+    .answer-input:focus {
+      border-color: rgba(239, 131, 84, 0.8);
+      box-shadow: 0 0 0 4px rgba(239, 131, 84, 0.14);
+    }
+
+    .check-result {
+      min-height: 24px;
+      font-weight: 600;
+    }
+
+    .check-result.ok {
+      color: var(--success);
+    }
+
+    .check-result.bad {
+      color: var(--danger);
+    }
+
+    .side {
+      padding: 22px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .side-block {
+      display: grid;
+      gap: 12px;
+    }
+
+    .side-block h2 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mini-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(20, 33, 61, 0.04);
+      border: 1px solid rgba(20, 33, 61, 0.06);
+    }
+
+    .mini-item strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .mini-item span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag-know {
+      background: rgba(42, 157, 143, 0.16);
+      color: var(--success);
+    }
+
+    .tag-fuzzy {
+      background: rgba(233, 196, 106, 0.28);
+      color: #7e6116;
+    }
+
+    .tag-dont {
+      background: rgba(209, 73, 91, 0.14);
+      color: var(--danger);
+    }
+
+    .tips {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .empty {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(42, 157, 143, 0.1);
+      color: #215f57;
+      line-height: 1.6;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding-bottom: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .prompt {
+        min-height: 280px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 18px, 1000px);
+        margin: 10px auto 22px;
+      }
+
+      .hero,
+      .toolbar,
+      .study-card,
+      .side {
+        padding: 18px;
+      }
+
+      .prompt {
+        padding: 22px;
+      }
+
+      .prompt-main {
+        font-size: clamp(2rem, 10vw, 3.2rem);
+      }
+
+      .progress-wrap {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="panel hero">
+      <div class="hero-top">
+        <div class="title-wrap">
+          <h1>1600词 36-51 页互动背诵</h1>
+          <p>把原来的查阅型词表改成练习型页面。默认一次只看一个词，优先把注意力放在回忆和判断上，而不是扫表。</p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">当前题库</span>
+            <strong class="stat-value" id="deckCount">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">已掌握</span>
+            <strong class="stat-value" id="masteredCount">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">待强化</span>
+            <strong class="stat-value" id="weakCount">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">本轮进度</span>
+            <strong class="stat-value" id="roundProgress">0 / 0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel toolbar">
+      <div class="toolbar-row">
+        <span class="label">模式</span>
+        <div class="mode-group" id="modeGroup"></div>
+      </div>
+      <div class="toolbar-row">
+        <span class="label">页码筛选</span>
+        <div class="chips" id="pageChips"></div>
+      </div>
+      <div class="toolbar-row">
+        <button class="ghost-btn" id="shuffleToggle">随机顺序</button>
+        <button class="ghost-btn" id="weakToggle">错词优先</button>
+        <button class="ghost-btn" id="autoSpeakToggle">自动朗读</button>
+        <button class="ghost-btn" id="slowSpeakToggle">慢速朗读</button>
+        <button class="ghost-btn subtle" id="resetRound">重开这一轮</button>
+        <button class="ghost-btn subtle" id="resetProgress">清空记忆记录</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <section class="panel study-card">
+        <div class="card-top">
+          <span class="badge" id="pageBadge">第 36 页</span>
+          <div class="progress-wrap">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <strong id="progressText">1 / 1</strong>
+          </div>
+        </div>
+
+        <div class="prompt">
+          <div class="prompt-label" id="promptLabel">英文单词</div>
+          <div class="prompt-main" id="promptMain"></div>
+          <div class="prompt-sub" id="promptSub"></div>
+          <div class="prompt-note" id="promptNote" hidden></div>
+        </div>
+
+        <div class="reveal-row" id="revealRow"></div>
+
+        <div class="action-row">
+          <button class="ghost-btn" id="speakBtn">朗读单词</button>
+          <button class="ghost-btn" id="speakSlowBtn">慢速朗读</button>
+          <span class="audio-status" id="audioStatus"></span>
+        </div>
+
+        <div class="answer-area" id="answerArea">
+          <input class="answer-input" id="answerInput" type="text" autocomplete="off" placeholder="在这里拼写英文">
+          <div class="action-row">
+            <button class="primary-btn" id="checkAnswer">检查拼写</button>
+            <button class="ghost-btn" id="showSpellingAnswer">显示答案</button>
+          </div>
+          <div class="check-result" id="checkResult"></div>
+        </div>
+
+        <div class="action-row">
+          <button class="grade-btn grade-know" id="gradeKnow" disabled>认识</button>
+          <button class="grade-btn grade-fuzzy" id="gradeFuzzy" disabled>模糊</button>
+          <button class="grade-btn grade-dont" id="gradeDont" disabled>不会</button>
+        </div>
+
+        <div class="nav-row">
+          <button class="ghost-btn" id="prevBtn">上一个</button>
+          <button class="primary-btn" id="nextBtn">下一个</button>
+        </div>
+      </section>
+
+      <aside class="panel side">
+        <section class="side-block">
+          <h2>本词状态</h2>
+          <div class="mini-list" id="currentState"></div>
+        </section>
+
+        <section class="side-block">
+          <h2>优先复习</h2>
+          <div class="mini-list" id="weakList"></div>
+        </section>
+
+        <section class="side-block">
+          <h2>使用建议</h2>
+          <div class="tips">
+            `单词卡` 适合首轮熟悉。<br>
+            `中文猜词` 适合提取回忆。<br>
+            `听写` 适合只听发音回忆拼写。<br>
+            `拼写` 最适合查漏补缺。<br>
+            键盘支持：`空格` 显示下一层，`L` 朗读，`1/2/3` 评分，`Enter` 检查拼写。
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <div class="footer-note">进度保存在当前浏览器的本地存储里，关闭页面后不会丢。</div>
+  </div>
+
+  <script>
+    const words = [{"page":36,"word":"character","phonetic":"/ˈkærəktə(r)/","meaning":"n. [C] 文字；符号；人物；角色","note":""},{"page":36,"word":"cheap","phonetic":"/tʃiːp/","meaning":"adj. 便宜的；廉价的","note":""},{"page":36,"word":"check","phonetic":"/tʃek/","meaning":"v. 核实；检查；n. 账单；支票","note":"check out；退房"},{"page":36,"word":"cheer","phonetic":"/tʃɪə(r)/","meaning":"v. 鼓励；鼓舞；n. [C] 欢呼声","note":""},{"page":36,"word":"chemical","phonetic":"/ˈkemɪkl/","meaning":"adj. 化学的；n. 化学品","note":""},{"page":37,"word":"chemistry","phonetic":"/ˈkemɪstri/","meaning":"n. 化学","note":""},{"page":37,"word":"chess","phonetic":"/tʃes/","meaning":"n. 国际象棋","note":""},{"page":37,"word":"chicken","phonetic":"/ˈtʃɪkɪn/","meaning":"n. [C] 鸡；[U] 鸡肉","note":""},{"page":37,"word":"child","phonetic":"/tʃaɪld/","meaning":"n. [C]（pl. children）小孩；儿女","note":""},{"page":37,"word":"China","phonetic":"/ˈtʃaɪnə/","meaning":"n. 中国","note":""},{"page":37,"word":"Chinese","phonetic":"/ˌtʃaɪˈniːz/","meaning":"n. 中国人；汉语；adj. 中国的","note":""},{"page":37,"word":"chocolate","phonetic":"/ˈtʃɒklət/","meaning":"n. [U] 巧克力","note":""},{"page":37,"word":"choice","phonetic":"/tʃɔɪs/","meaning":"n. [C] 选择","note":""},{"page":37,"word":"choose","phonetic":"/tʃuːz/","meaning":"v.（chose, chosen）选择","note":""},{"page":38,"word":"chopsticks","phonetic":"/ˈtʃɒpstɪks/","meaning":"n. 筷子","note":""},{"page":38,"word":"Christmas","phonetic":"/ˈkrɪsməs/","meaning":"n. 圣诞节","note":""},{"page":38,"word":"cinema","phonetic":"/ˈsɪnəmə/","meaning":"n. [C] 电影院；电影","note":""},{"page":38,"word":"circle","phonetic":"/ˈsɜːkl/","meaning":"v. 环绕；n. 圆；（有共同的兴趣）圈子；阶层","note":""},{"page":38,"word":"city","phonetic":"/ˈsɪti/","meaning":"n. [C] 城市","note":""},{"page":38,"word":"class","phonetic":"/klɑːs/","meaning":"n. [C] 班级；（一节）课；等级；类别","note":"疑似初3级班（字迹较潦草）"},{"page":38,"word":"classmate","phonetic":"/ˈklɑːsmeɪt/","meaning":"n. [C] 同班同学","note":""},{"page":38,"word":"classroom","phonetic":"/ˈklɑːsruːm/","meaning":"n. [C] 教室","note":""},{"page":39,"word":"clean","phonetic":"/kliːn/","meaning":"v. 打扫；清除；adj. 清洁的；干净的","note":""},{"page":39,"word":"clear","phonetic":"/klɪə/","meaning":"adj. 清楚的；明亮的","note":""},{"page":39,"word":"clever","phonetic":"/ˈklevə/","meaning":"adj. 聪明的；机灵的","note":"smart = intelligent"},{"page":39,"word":"climb","phonetic":"/klaɪm/","meaning":"v. 攀登；爬","note":""},{"page":39,"word":"clock","phonetic":"/klɒk/","meaning":"n. [C] 时钟","note":""},{"page":39,"word":"close","phonetic":"/kləʊz/","meaning":"vt. 关闭；adj. 近的；接近的","note":""},{"page":40,"word":"clothes","phonetic":"/kləʊðz/","meaning":"n. 衣服；服装","note":""},{"page":40,"word":"cloud","phonetic":"/klaʊd/","meaning":"n. [C, U] 云","note":""},{"page":40,"word":"cloudy","phonetic":"/ˈklaʊdi/","meaning":"adj. 多云的；阴天的","note":""},{"page":40,"word":"club","phonetic":"/klʌb/","meaning":"n. [C] 社团；俱乐部","note":""},{"page":40,"word":"coach","phonetic":"/kəʊtʃ/","meaning":"v. 训练；指导；n. [C] 教练；长途汽车","note":""},{"page":40,"word":"coal","phonetic":"/kəʊl/","meaning":"n. [U] 煤；煤炭","note":""},{"page":40,"word":"coast","phonetic":"/kəʊst/","meaning":"n. [C] 海岸；海滨","note":""},{"page":40,"word":"coat","phonetic":"/kəʊt/","meaning":"n. [C] 外套；上衣；涂料层；覆盖层","note":""},{"page":40,"word":"coffee","phonetic":"/ˈkɒfi/","meaning":"n. [U] 咖啡","note":""},{"page":40,"word":"coin","phonetic":"/kɔɪn/","meaning":"n. [C] 硬币；钱币","note":""},{"page":40,"word":"cold","phonetic":"/kəʊld/","meaning":"adj. 寒冷的；n. 伤风；感冒","note":""},{"page":41,"word":"collect","phonetic":"/kəˈlekt/","meaning":"v. 收集；搜集","note":""},{"page":41,"word":"college","phonetic":"/ˈkɒlɪdʒ/","meaning":"n. [C, U] 学院；大学","note":""},{"page":41,"word":"colour / color","phonetic":"/ˈkʌlə/","meaning":"n. [C, U] 色；颜色","note":""},{"page":41,"word":"come","phonetic":"/kʌm/","meaning":"v.（came, come）来；来到","note":""},{"page":42,"word":"comfortable","phonetic":"/ˈkʌmftəbl/","meaning":"adj. 舒适的；使人舒服的","note":""},{"page":42,"word":"comment","phonetic":"/ˈkɒment/","meaning":"n. [C, U] 评论；vi. 评论；注解","note":""},{"page":42,"word":"common","phonetic":"/ˈkɒmən/","meaning":"adj. 常见的；通常的；普通的","note":""},{"page":42,"word":"communicate","phonetic":"/kəˈmjuːnɪkeɪt/","meaning":"v.（与某人）交流信息；沟通","note":""},{"page":42,"word":"communication","phonetic":"/kəˌmjuːnɪˈkeɪʃn/","meaning":"n. 交流；交往","note":""},{"page":42,"word":"community","phonetic":"/kəˈmjuːnəti/","meaning":"n. 社区；团体","note":""},{"page":42,"word":"company","phonetic":"/ˈkʌmpəni/","meaning":"n. [C] 公司；伙伴","note":""},{"page":42,"word":"compare","phonetic":"/kəmˈpeə/","meaning":"vt. 比较","note":""},{"page":43,"word":"competition","phonetic":"/ˌkɒmpəˈtɪʃn/","meaning":"n. 竞争；比赛；竞赛","note":"= contest"},{"page":43,"word":"complete","phonetic":"/kəmˈpliːt/","meaning":"v. 完成；adj. 完整的；整个的","note":"completely；adv. 副词"},{"page":43,"word":"computer","phonetic":"/kəmˈpjuːtə(r)/","meaning":"n. [C] 电脑；计算机","note":""},{"page":43,"word":"concert","phonetic":"/ˈkɒnsət/","meaning":"n. [C] 音乐会","note":""},{"page":43,"word":"condition","phonetic":"/kənˈdɪʃn/","meaning":"n. [C] 条件；状况","note":""},{"page":43,"word":"confident","phonetic":"/ˈkɒnfɪdənt/","meaning":"adj. 自信的","note":""},{"page":43,"word":"congratulations","phonetic":"/kənˌɡrætjuˈleɪʃənz/","meaning":"n.（常用复数）祝贺；恭贺","note":""},{"page":43,"word":"connect","phonetic":"/kəˈnekt/","meaning":"v.（使）连接；相连；联系","note":"be connect with；与……有关"},{"page":43,"word":"consider","phonetic":"/kənˈsɪdə/","meaning":"v. 考虑；思考；认为","note":""},{"page":44,"word":"continent","phonetic":"/ˈkɒntɪnənt/","meaning":"n. 大陆；洲","note":""},{"page":44,"word":"continue","phonetic":"/kənˈtɪnjuː/","meaning":"v.（使）继续；（使）连续","note":"= go on"},{"page":44,"word":"control","phonetic":"/kənˈtrəʊl/","meaning":"vt. & n. 控制；支配","note":"get out of control"},{"page":44,"word":"conversation","phonetic":"/ˌkɒnvəˈseɪʃn/","meaning":"n. 交谈；谈话","note":""},{"page":44,"word":"cook","phonetic":"/kʊk/","meaning":"v. 烹调；煮；n. [C] 厨师","note":""},{"page":44,"word":"cookie","phonetic":"/ˈkʊki/","meaning":"n. [C] 饼干；小甜点","note":""},{"page":44,"word":"cool","phonetic":"/kuːl/","meaning":"adj. 凉爽的；酷的；另类的","note":"凉爽的"},{"page":44,"word":"copy","phonetic":"/ˈkɒpi/","meaning":"v. 复制；抄写；n. [U] 副本","note":""},{"page":45,"word":"corn","phonetic":"/kɔːn/","meaning":"n. [C] 谷类；谷粒","note":""},{"page":45,"word":"corner","phonetic":"/ˈkɔːnə/","meaning":"n. 角；街角；墙角","note":""},{"page":45,"word":"correct","phonetic":"/kəˈrekt/","meaning":"adj. 正确的；准确的；v. 改正","note":""},{"page":45,"word":"cost","phonetic":"/kɒst/","meaning":"v.（cost, cost）需付费；价钱为；n. 价钱；费用","note":""},{"page":45,"word":"cough","phonetic":"/kɒf/","meaning":"v. 咳嗽","note":""},{"page":45,"word":"could","phonetic":"/kʊd/","meaning":"v. [情态动词] can 的过去式","note":""},{"page":45,"word":"count","phonetic":"/kaʊnt/","meaning":"v. 计算（或清点）总数","note":""},{"page":46,"word":"country","phonetic":"/ˈkʌntri/","meaning":"n. [C] 国家","note":""},{"page":46,"word":"countryside","phonetic":"/ˈkʌntrisaɪd/","meaning":"n. [U] 乡下；农村；乡村","note":""},{"page":46,"word":"couple","phonetic":"/ˈkʌpl/","meaning":"n. [C] 双；对；夫妻","note":""},{"page":46,"word":"courage","phonetic":"/ˈkʌrɪdʒ/","meaning":"n. [U] 勇气；胆量","note":""},{"page":46,"word":"course","phonetic":"/kɔːs/","meaning":"n. [C, U] 课题；讲座；课程","note":""},{"page":46,"word":"cousin","phonetic":"/ˈkʌzn/","meaning":"n. [C] 堂（表）兄/弟；堂（表）姐/妹","note":""},{"page":46,"word":"cover","phonetic":"/ˈkʌvə/","meaning":"n. [C, U] 封面；盖子；v. 覆盖；遮掩","note":""},{"page":46,"word":"cow","phonetic":"/kaʊ/","meaning":"n. [C] 母牛；乳牛","note":""},{"page":46,"word":"crayon","phonetic":"/ˈkreɪən/","meaning":"n. [C] 蜡笔；蜡笔画","note":""},{"page":46,"word":"crazy","phonetic":"/ˈkreɪzi/","meaning":"adj. 疯狂的；狂热的","note":""},{"page":47,"word":"create","phonetic":"/kriˈeɪt/","meaning":"vt. 创造；创作；创建","note":""},{"page":47,"word":"cross","phonetic":"/krɒs/","meaning":"v. 使交叉；穿过；横过","note":""},{"page":47,"word":"crowd","phonetic":"/kraʊd/","meaning":"n. 人群；一伙；vt. 拥挤；挤满","note":"crowded；拥挤的；be crowded with；挤满了"},{"page":47,"word":"cruel","phonetic":"/ˈkruːəl/","meaning":"adj. 残忍的；残酷的","note":""},{"page":47,"word":"cry","phonetic":"/kraɪ/","meaning":"v. 流泪；哭泣","note":""},{"page":47,"word":"culture","phonetic":"/ˈkʌltʃə/","meaning":"n. 文化","note":""},{"page":47,"word":"cup","phonetic":"/kʌp/","meaning":"n. [C] 小茶杯；一杯的容量","note":""},{"page":48,"word":"cut","phonetic":"/kʌt/","meaning":"v.（cut, cut）切；割；削","note":""},{"page":48,"word":"customer","phonetic":"/ˈkʌstəmə(r)/","meaning":"n. [C] 顾客","note":""},{"page":48,"word":"cute","phonetic":"/kjuːt/","meaning":"adj. 可爱的","note":""},{"page":48,"word":"cycle","phonetic":"/ˈsaɪkl/","meaning":"n. 循环；自行车；v.（使）循环","note":""},{"page":49,"word":"daily","phonetic":"/ˈdeɪli/","meaning":"adj. 每日的；日常的","note":""},{"page":49,"word":"dance","phonetic":"/dɑːns/","meaning":"v. 跳舞；舞蹈；n. [U] 跳舞；舞会","note":""},{"page":49,"word":"danger","phonetic":"/ˈdeɪndʒə/","meaning":"n. [C, U] 危险；风险","note":""},{"page":49,"word":"dangerous","phonetic":"/ˈdeɪndʒərəs/","meaning":"adj. 危险的","note":""},{"page":49,"word":"dark","phonetic":"/dɑːk/","meaning":"n. [U] 黄昏；黑暗；adj. 深色的；黑暗的","note":""},{"page":49,"word":"date","phonetic":"/deɪt/","meaning":"n. [C] 日期","note":""},{"page":50,"word":"daughter","phonetic":"/ˈdɔːtə(r)/","meaning":"n. [C] 女儿","note":""},{"page":50,"word":"day","phonetic":"/deɪ/","meaning":"n. [C] 天；日间；白天","note":""},{"page":50,"word":"dead","phonetic":"/ded/","meaning":"adj. 死的；（因为缺电）不运行的；不转动的","note":""},{"page":50,"word":"deaf","phonetic":"/def/","meaning":"adj. 聋的","note":""},{"page":50,"word":"deal","phonetic":"/diːl/","meaning":"v.（dealt, dealt）处理；应付；n. 协议；交易","note":""},{"page":51,"word":"dear","phonetic":"/dɪə/","meaning":"interj.（表示惊奇、苦恼、惋惜等）啊；哎呀；adj. 亲爱的；可爱的；贵的","note":""},{"page":51,"word":"December","phonetic":"/dɪˈsembə/","meaning":"n. 十二月","note":""},{"page":51,"word":"decide","phonetic":"/dɪˈsaɪd/","meaning":"v. 决定；下决心","note":""},{"page":51,"word":"decision","phonetic":"/dɪˈsɪʒn/","meaning":"n. [C, U] 决定；抉择","note":""},{"page":51,"word":"deep","phonetic":"/diːp/","meaning":"adj. 深的","note":""},{"page":51,"word":"degree","phonetic":"/dɪˈɡriː/","meaning":"n. [C, U] 度；程度","note":""}];
+
+    const storageKey = "vocab-1600-36-51-progress-v1";
+    const settingsKey = "vocab-1600-36-51-settings-v1";
+    const pageList = [...new Set(words.map((item) => item.page))];
+    const modes = [
+      { id: "flash", label: "单词卡" },
+      { id: "meaning", label: "中文猜词" },
+      { id: "dictation", label: "听写" },
+      { id: "spelling", label: "拼写" }
+    ];
+
+    const state = {
+      mode: "flash",
+      selectedPages: new Set(pageList),
+      shuffle: false,
+      weakOnly: false,
+      deck: [],
+      currentIndex: 0,
+      revealed: {
+        phonetic: false,
+        meaning: false,
+        note: false,
+        answer: false
+      },
+      progress: loadProgress(),
+      settings: loadSettings(),
+      speech: {
+        supported: "speechSynthesis" in window && "SpeechSynthesisUtterance" in window,
+        preferredVoice: null,
+        lastAutoSpeakKey: ""
+      }
+    };
+
+    const refs = {
+      deckCount: document.getElementById("deckCount"),
+      masteredCount: document.getElementById("masteredCount"),
+      weakCount: document.getElementById("weakCount"),
+      roundProgress: document.getElementById("roundProgress"),
+      modeGroup: document.getElementById("modeGroup"),
+      pageChips: document.getElementById("pageChips"),
+      shuffleToggle: document.getElementById("shuffleToggle"),
+      weakToggle: document.getElementById("weakToggle"),
+      autoSpeakToggle: document.getElementById("autoSpeakToggle"),
+      slowSpeakToggle: document.getElementById("slowSpeakToggle"),
+      resetRound: document.getElementById("resetRound"),
+      resetProgress: document.getElementById("resetProgress"),
+      pageBadge: document.getElementById("pageBadge"),
+      progressFill: document.getElementById("progressFill"),
+      progressText: document.getElementById("progressText"),
+      promptLabel: document.getElementById("promptLabel"),
+      promptMain: document.getElementById("promptMain"),
+      promptSub: document.getElementById("promptSub"),
+      promptNote: document.getElementById("promptNote"),
+      revealRow: document.getElementById("revealRow"),
+      speakBtn: document.getElementById("speakBtn"),
+      speakSlowBtn: document.getElementById("speakSlowBtn"),
+      audioStatus: document.getElementById("audioStatus"),
+      answerArea: document.getElementById("answerArea"),
+      answerInput: document.getElementById("answerInput"),
+      checkAnswer: document.getElementById("checkAnswer"),
+      showSpellingAnswer: document.getElementById("showSpellingAnswer"),
+      checkResult: document.getElementById("checkResult"),
+      gradeKnow: document.getElementById("gradeKnow"),
+      gradeFuzzy: document.getElementById("gradeFuzzy"),
+      gradeDont: document.getElementById("gradeDont"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      currentState: document.getElementById("currentState"),
+      weakList: document.getElementById("weakList")
+    };
+
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      localStorage.setItem(storageKey, JSON.stringify(state.progress));
+    }
+
+    function loadSettings() {
+      try {
+        return {
+          autoSpeak: false,
+          slowSpeak: false,
+          ...JSON.parse(localStorage.getItem(settingsKey) || "{}")
+        };
+      } catch {
+        return { autoSpeak: false, slowSpeak: false };
+      }
+    }
+
+    function saveSettings() {
+      localStorage.setItem(settingsKey, JSON.stringify(state.settings));
+    }
+
+    function getWordId(item) {
+      return `${item.page}-${item.word}`;
+    }
+
+    function getEntry(item) {
+      return state.progress[getWordId(item)] || { score: 0, seen: 0, know: 0, fuzzy: 0, dont: 0, last: "" };
+    }
+
+    function getMastery(entry) {
+      if (entry.score >= 4) return "know";
+      if (entry.seen > 0 && entry.score <= 0) return "dont";
+      if (entry.seen > 0) return "fuzzy";
+      return "new";
+    }
+
+    function getMasteryLabel(entry) {
+      const map = {
+        know: ["已掌握", "tag-know"],
+        fuzzy: ["待强化", "tag-fuzzy"],
+        dont: ["重点复习", "tag-dont"],
+        new: ["未练习", "tag-fuzzy"]
+      };
+      return map[getMastery(entry)];
+    }
+
+    function updateProgress(item, grade) {
+      const id = getWordId(item);
+      const entry = { ...getEntry(item) };
+      entry.seen += 1;
+      entry.last = grade;
+      if (grade === "know") {
+        entry.know += 1;
+        entry.score = Math.min(entry.score + 2, 8);
+      } else if (grade === "fuzzy") {
+        entry.fuzzy += 1;
+        entry.score = Math.max(Math.min(entry.score + 0, 8), -4);
+      } else {
+        entry.dont += 1;
+        entry.score = Math.max(entry.score - 2, -4);
+      }
+      state.progress[id] = entry;
+      saveProgress();
+    }
+
+    function shuffleArray(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function buildDeck() {
+      let filtered = words.filter((item) => state.selectedPages.has(item.page));
+      if (state.weakOnly) {
+        filtered = filtered.filter((item) => {
+          const entry = getEntry(item);
+          return entry.seen === 0 ? false : entry.score < 4;
+        });
+      }
+
+      filtered = filtered.sort((a, b) => {
+        if (a.page !== b.page) return a.page - b.page;
+        return a.word.localeCompare(b.word);
+      });
+
+      if (state.weakOnly) {
+        filtered = filtered.sort((a, b) => getEntry(a).score - getEntry(b).score);
+      }
+
+      if (state.shuffle) {
+        filtered = shuffleArray(filtered);
+      }
+
+      state.deck = filtered;
+      if (state.currentIndex >= state.deck.length) {
+        state.currentIndex = Math.max(0, state.deck.length - 1);
+      }
+    }
+
+    function resetReveal() {
+      state.revealed = {
+        phonetic: false,
+        meaning: false,
+        note: false,
+        answer: false
+      };
+      refs.answerInput.value = "";
+      refs.checkResult.textContent = "";
+      refs.checkResult.className = "check-result";
+    }
+
+    function syncVoices() {
+      if (!state.speech.supported) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      state.speech.preferredVoice = voices.find((voice) => voice.lang && voice.lang.toLowerCase().startsWith("en")) || voices[0];
+    }
+
+    function setAudioStatus(text = "", isError = false) {
+      refs.audioStatus.textContent = text;
+      refs.audioStatus.classList.toggle("is-error", isError);
+    }
+
+    function getSpeakText(item) {
+      if (!item) return "";
+      return item.word.split("/")[0].trim();
+    }
+
+    function speakCurrent(options = {}) {
+      const item = currentItem();
+      if (!item) return;
+      if (!state.speech.supported) {
+        setAudioStatus("当前浏览器不支持语音朗读。", true);
+        return;
+      }
+      syncVoices();
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(getSpeakText(item));
+      utterance.lang = "en-GB";
+      utterance.rate = options.slow ? 0.72 : 0.92;
+      utterance.pitch = 1;
+      if (state.speech.preferredVoice) {
+        utterance.voice = state.speech.preferredVoice;
+      }
+      utterance.onstart = () => setAudioStatus(options.slow ? "正在慢速朗读..." : "正在朗读...");
+      utterance.onend = () => setAudioStatus("");
+      utterance.onerror = (event) => {
+        const blocked = event && ["not-allowed", "synthesis-failed", "audio-busy"].includes(event.error);
+        setAudioStatus(blocked ? "当前环境禁用了语音朗读，请用本地 Chrome 或 Safari 打开。" : "朗读失败，请重试。", true);
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function normalizeWord(value) {
+      return value.toLowerCase().replace(/\s+/g, " ").trim();
+    }
+
+    function acceptableAnswers(word) {
+      return word.split("/").map((part) => normalizeWord(part));
+    }
+
+    function currentItem() {
+      return state.deck[state.currentIndex] || null;
+    }
+
+    function enableGradeButtons(enabled) {
+      refs.gradeKnow.disabled = !enabled;
+      refs.gradeFuzzy.disabled = !enabled;
+      refs.gradeDont.disabled = !enabled;
+    }
+
+    function move(step) {
+      if (!state.deck.length) return;
+      state.currentIndex = (state.currentIndex + step + state.deck.length) % state.deck.length;
+      resetReveal();
+      render();
+    }
+
+    function revealNextLayer() {
+      const item = currentItem();
+      if (!item) return;
+
+      if (state.mode === "spelling") {
+        state.revealed.answer = true;
+      } else if (state.mode === "dictation") {
+        if (!state.revealed.meaning) {
+          state.revealed.meaning = true;
+        } else if (item.note && !state.revealed.note) {
+          state.revealed.note = true;
+        } else {
+          state.revealed.answer = true;
+        }
+      } else if (!state.revealed.phonetic) {
+        state.revealed.phonetic = true;
+      } else if (!state.revealed.meaning) {
+        state.revealed.meaning = true;
+      } else if (item.note && !state.revealed.note) {
+        state.revealed.note = true;
+      }
+      render();
+    }
+
+    function renderModes() {
+      refs.modeGroup.innerHTML = "";
+      modes.forEach((mode) => {
+        const btn = document.createElement("button");
+        btn.className = `mode-btn${state.mode === mode.id ? " active" : ""}`;
+        btn.textContent = mode.label;
+        btn.addEventListener("click", () => {
+          state.mode = mode.id;
+          state.currentIndex = 0;
+          resetReveal();
+          render();
+        });
+        refs.modeGroup.appendChild(btn);
+      });
+    }
+
+    function renderPages() {
+      refs.pageChips.innerHTML = "";
+      pageList.forEach((page) => {
+        const btn = document.createElement("button");
+        const active = state.selectedPages.has(page);
+        btn.className = `chip${active ? " active" : ""}`;
+        btn.textContent = page;
+        btn.addEventListener("click", () => {
+          if (state.selectedPages.has(page) && state.selectedPages.size > 1) {
+            state.selectedPages.delete(page);
+          } else {
+            state.selectedPages.add(page);
+          }
+          state.currentIndex = 0;
+          buildDeck();
+          render();
+        });
+        refs.pageChips.appendChild(btn);
+      });
+    }
+
+    function renderStats() {
+      const selectedWords = words.filter((item) => state.selectedPages.has(item.page));
+      const mastered = selectedWords.filter((item) => getEntry(item).score >= 4).length;
+      const weak = selectedWords.filter((item) => getEntry(item).seen > 0 && getEntry(item).score < 4).length;
+      refs.deckCount.textContent = state.deck.length;
+      refs.masteredCount.textContent = mastered;
+      refs.weakCount.textContent = weak;
+      refs.roundProgress.textContent = state.deck.length ? `${state.currentIndex + 1} / ${state.deck.length}` : "0 / 0";
+      refs.progressText.textContent = state.deck.length ? `${state.currentIndex + 1} / ${state.deck.length}` : "0 / 0";
+      refs.progressFill.style.width = state.deck.length ? `${((state.currentIndex + 1) / state.deck.length) * 100}%` : "0%";
+      refs.shuffleToggle.classList.toggle("is-on", state.shuffle);
+      refs.weakToggle.classList.toggle("is-on", state.weakOnly);
+      refs.autoSpeakToggle.classList.toggle("is-on", state.settings.autoSpeak);
+      refs.slowSpeakToggle.classList.toggle("is-on", state.settings.slowSpeak);
+    }
+
+    function renderPrompt(item) {
+      refs.promptNote.hidden = true;
+      refs.promptNote.textContent = "";
+      refs.answerArea.classList.remove("active");
+      refs.revealRow.innerHTML = "";
+      refs.answerInput.placeholder = "在这里拼写英文";
+      enableGradeButtons(false);
+      refs.speakBtn.disabled = !item;
+      refs.speakSlowBtn.disabled = !item;
+
+      if (!item) {
+        refs.pageBadge.textContent = "没有可用词条";
+        refs.promptLabel.textContent = "请调整筛选";
+        refs.promptMain.textContent = state.weakOnly ? "当前没有待强化的词" : "没有词条";
+        refs.promptSub.textContent = state.weakOnly ? "你可以先正常刷一轮，再打开“错词优先”" : "";
+        refs.currentState.innerHTML = `<div class="empty">当前筛选下没有可学习的内容。</div>`;
+        refs.weakList.innerHTML = `<div class="empty">错词列表会在你开始打分后出现在这里。</div>`;
+        return;
+      }
+
+      refs.pageBadge.textContent = `第 ${item.page} 页`;
+      const entry = getEntry(item);
+
+      if (state.mode === "flash") {
+        refs.promptLabel.textContent = "英文单词";
+        refs.promptMain.textContent = item.word;
+        refs.promptSub.textContent = state.revealed.phonetic ? item.phonetic : "先自己回忆意思，再逐层揭示";
+        if (state.revealed.meaning) {
+          refs.promptSub.textContent = `${item.phonetic}  ·  ${item.meaning}`;
+        }
+        if (state.revealed.note && item.note) {
+          refs.promptNote.hidden = false;
+          refs.promptNote.textContent = `提示：${item.note}`;
+        }
+        addRevealButton(!state.revealed.phonetic, "显示音标", () => {
+          state.revealed.phonetic = true;
+          render();
+        });
+        addRevealButton(state.revealed.phonetic && !state.revealed.meaning, "显示释义", () => {
+          state.revealed.meaning = true;
+          render();
+        });
+        if (item.note) {
+          addRevealButton(state.revealed.meaning && !state.revealed.note, "显示提示", () => {
+            state.revealed.note = true;
+            render();
+          });
+        }
+        enableGradeButtons(state.revealed.meaning);
+      }
+
+      if (state.mode === "meaning") {
+        refs.promptLabel.textContent = "中文释义";
+        refs.promptMain.textContent = item.meaning;
+        refs.promptSub.textContent = state.revealed.answer ? `${item.word}  ·  ${item.phonetic}` : "先想英文，再翻答案";
+        if (state.revealed.note && item.note) {
+          refs.promptNote.hidden = false;
+          refs.promptNote.textContent = `辅助联想：${item.note}`;
+        }
+        addRevealButton(!state.revealed.answer, "显示英文", () => {
+          state.revealed.answer = true;
+          render();
+        });
+        if (item.note) {
+          addRevealButton(state.revealed.answer && !state.revealed.note, "显示提示", () => {
+            state.revealed.note = true;
+            render();
+          });
+        }
+        enableGradeButtons(state.revealed.answer);
+      }
+
+      if (state.mode === "dictation") {
+        refs.promptLabel.textContent = "听写模式";
+        refs.promptMain.textContent = "先听，再拼";
+        refs.promptSub.textContent = state.revealed.meaning ? item.meaning : "点击朗读按钮，先靠发音回忆拼写";
+        refs.answerArea.classList.add("active");
+        refs.answerInput.placeholder = "听到单词后，拼写英文";
+        addRevealButton(!state.revealed.meaning, "显示中文提示", () => {
+          state.revealed.meaning = true;
+          render();
+        });
+        if (item.note) {
+          addRevealButton(state.revealed.meaning && !state.revealed.note, "显示联想提示", () => {
+            state.revealed.note = true;
+            render();
+          });
+        }
+        addRevealButton(!state.revealed.answer, "显示答案", () => {
+          state.revealed.answer = true;
+          render();
+        });
+        if (state.revealed.note && item.note) {
+          refs.promptNote.hidden = false;
+          refs.promptNote.textContent = `提示：${item.note}`;
+        }
+        if (state.revealed.answer) {
+          refs.promptNote.hidden = false;
+          refs.promptNote.textContent = `正确答案：${item.word}${item.note ? `\n提示：${item.note}` : ""}`;
+        }
+        enableGradeButtons(state.revealed.answer || refs.checkResult.classList.contains("ok") || refs.checkResult.classList.contains("bad"));
+      }
+
+      if (state.mode === "spelling") {
+        refs.promptLabel.textContent = "拼写模式";
+        refs.promptMain.textContent = item.meaning;
+        refs.promptSub.textContent = `${item.phonetic}${item.note ? "  ·  可用提示按钮" : ""}`;
+        refs.answerArea.classList.add("active");
+        if (state.revealed.answer) {
+          refs.promptNote.hidden = false;
+          refs.promptNote.textContent = `正确答案：${item.word}${item.note ? `\n提示：${item.note}` : ""}`;
+        }
+        addRevealButton(!!item.note && !state.revealed.note, "显示提示", () => {
+          state.revealed.note = true;
+          refs.promptNote.hidden = false;
+          refs.promptNote.textContent = `提示：${item.note}`;
+        });
+        enableGradeButtons(state.revealed.answer || refs.checkResult.classList.contains("ok") || refs.checkResult.classList.contains("bad"));
+      }
+
+      const [label, tagClass] = getMasteryLabel(entry);
+      refs.currentState.innerHTML = [
+        miniItem("当前词", item.word, `第 ${item.page} 页`),
+        miniItem("状态", label, `已练 ${entry.seen} 次，得分 ${entry.score}`, tagClass),
+        miniItem("记录", `${entry.know} 认识 / ${entry.fuzzy} 模糊 / ${entry.dont} 不会`, item.phonetic)
+      ].join("");
+
+      renderWeakList();
+    }
+
+    function addRevealButton(show, text, handler) {
+      if (!show) return;
+      const btn = document.createElement("button");
+      btn.className = "ghost-btn";
+      btn.textContent = text;
+      btn.addEventListener("click", handler);
+      refs.revealRow.appendChild(btn);
+    }
+
+    function miniItem(title, strongText, subText, tagClass = "") {
+      const tag = tagClass ? `<span class="tag ${tagClass}">${strongText}</span>` : "";
+      const content = tagClass
+        ? `<div><span>${title}</span><strong>${subText}</strong></div>${tag}`
+        : `<div><span>${title}</span><strong>${strongText}</strong></div><span>${subText}</span>`;
+      return `<div class="mini-item">${content}</div>`;
+    }
+
+    function renderWeakList() {
+      const weakWords = words
+        .filter((item) => getEntry(item).seen > 0 && getEntry(item).score < 4)
+        .sort((a, b) => getEntry(a).score - getEntry(b).score || a.page - b.page)
+        .slice(0, 6);
+
+      if (!weakWords.length) {
+        refs.weakList.innerHTML = `<div class="empty">还没有重点错词。刷过一轮之后，这里会自动列出最需要回头看的词。</div>`;
+        return;
+      }
+
+      refs.weakList.innerHTML = weakWords.map((item) => {
+        const entry = getEntry(item);
+        const [label, tagClass] = getMasteryLabel(entry);
+        return `
+          <div class="mini-item">
+            <div>
+              <strong>${item.word}</strong>
+              <span>${item.meaning}</span>
+            </div>
+            <span class="tag ${tagClass}">${label}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      renderModes();
+      renderPages();
+      renderStats();
+      renderPrompt(currentItem());
+      const item = currentItem();
+      const autoSpeakKey = item ? `${state.mode}:${getWordId(item)}` : "";
+      if (item && state.settings.autoSpeak && state.speech.lastAutoSpeakKey !== autoSpeakKey) {
+        state.speech.lastAutoSpeakKey = autoSpeakKey;
+        speakCurrent({ slow: state.settings.slowSpeak });
+      } else if (!item) {
+        state.speech.lastAutoSpeakKey = "";
+      }
+    }
+
+    refs.shuffleToggle.addEventListener("click", () => {
+      state.shuffle = !state.shuffle;
+      state.currentIndex = 0;
+      buildDeck();
+      resetReveal();
+      render();
+    });
+
+    refs.weakToggle.addEventListener("click", () => {
+      state.weakOnly = !state.weakOnly;
+      state.currentIndex = 0;
+      buildDeck();
+      resetReveal();
+      render();
+    });
+
+    refs.autoSpeakToggle.addEventListener("click", () => {
+      state.settings.autoSpeak = !state.settings.autoSpeak;
+      saveSettings();
+      state.speech.lastAutoSpeakKey = "";
+      render();
+    });
+
+    refs.slowSpeakToggle.addEventListener("click", () => {
+      state.settings.slowSpeak = !state.settings.slowSpeak;
+      saveSettings();
+      render();
+    });
+
+    refs.resetRound.addEventListener("click", () => {
+      state.currentIndex = 0;
+      resetReveal();
+      if (state.shuffle) {
+        buildDeck();
+      }
+      render();
+    });
+
+    refs.resetProgress.addEventListener("click", () => {
+      if (!window.confirm("确认清空这个页面的所有记忆记录吗？")) return;
+      state.progress = {};
+      saveProgress();
+      state.currentIndex = 0;
+      buildDeck();
+      resetReveal();
+      render();
+    });
+
+    refs.prevBtn.addEventListener("click", () => move(-1));
+    refs.nextBtn.addEventListener("click", () => move(1));
+    refs.speakBtn.addEventListener("click", () => speakCurrent({ slow: false }));
+    refs.speakSlowBtn.addEventListener("click", () => speakCurrent({ slow: true }));
+
+    refs.gradeKnow.addEventListener("click", () => {
+      const item = currentItem();
+      if (!item) return;
+      const previousId = getWordId(item);
+      updateProgress(item, "know");
+      buildDeck();
+      if (currentItem() && getWordId(currentItem()) === previousId && state.deck.length > 1) {
+        state.currentIndex = (state.currentIndex + 1) % state.deck.length;
+      }
+      resetReveal();
+      render();
+    });
+
+    refs.gradeFuzzy.addEventListener("click", () => {
+      const item = currentItem();
+      if (!item) return;
+      const previousId = getWordId(item);
+      updateProgress(item, "fuzzy");
+      buildDeck();
+      if (currentItem() && getWordId(currentItem()) === previousId && state.deck.length > 1) {
+        state.currentIndex = (state.currentIndex + 1) % state.deck.length;
+      }
+      resetReveal();
+      render();
+    });
+
+    refs.gradeDont.addEventListener("click", () => {
+      const item = currentItem();
+      if (!item) return;
+      const previousId = getWordId(item);
+      updateProgress(item, "dont");
+      buildDeck();
+      if (currentItem() && getWordId(currentItem()) === previousId && state.deck.length > 1) {
+        state.currentIndex = (state.currentIndex + 1) % state.deck.length;
+      }
+      resetReveal();
+      render();
+    });
+
+    refs.checkAnswer.addEventListener("click", () => {
+      const item = currentItem();
+      if (!item) return;
+      const value = normalizeWord(refs.answerInput.value);
+      const ok = acceptableAnswers(item.word).includes(value);
+      state.revealed.answer = true;
+      refs.checkResult.textContent = ok ? "拼写正确，可以直接打分。" : `不对，正确答案是 ${item.word}`;
+      refs.checkResult.className = `check-result ${ok ? "ok" : "bad"}`;
+      render();
+      refs.checkResult.textContent = ok ? "拼写正确，可以直接打分。" : `不对，正确答案是 ${item.word}`;
+      refs.checkResult.className = `check-result ${ok ? "ok" : "bad"}`;
+      enableGradeButtons(true);
+    });
+
+    refs.showSpellingAnswer.addEventListener("click", () => {
+      state.revealed.answer = true;
+      render();
+      refs.checkResult.textContent = `正确答案：${currentItem()?.word || ""}`;
+      refs.checkResult.className = "check-result bad";
+      enableGradeButtons(true);
+    });
+
+    refs.answerInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        refs.checkAnswer.click();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" && event.key !== "Escape") return;
+      if (event.key === " ") {
+        event.preventDefault();
+        revealNextLayer();
+      }
+      if (event.key.toLowerCase() === "l") {
+        speakCurrent({ slow: state.settings.slowSpeak });
+      }
+      if (event.key === "ArrowRight") {
+        move(1);
+      }
+      if (event.key === "ArrowLeft") {
+        move(-1);
+      }
+      if (event.key === "1" && !refs.gradeKnow.disabled) refs.gradeKnow.click();
+      if (event.key === "2" && !refs.gradeFuzzy.disabled) refs.gradeFuzzy.click();
+      if (event.key === "3" && !refs.gradeDont.disabled) refs.gradeDont.click();
+    });
+
+    if (state.speech.supported) {
+      syncVoices();
+      window.speechSynthesis.addEventListener("voiceschanged", syncVoices);
+    } else {
+      setAudioStatus("当前浏览器不支持语音朗读。", true);
+    }
+
+    buildDeck();
+    render();
+  </script>
+</body>
+</html>
